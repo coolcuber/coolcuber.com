@@ -15,7 +15,7 @@ title: Home
 \
 \
 
-### Courses taught this semester
+### Courses taught previously
 
 - MATH 1020 (Business Calculus)
 \
