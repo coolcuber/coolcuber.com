@@ -15,6 +15,12 @@ title: Home
 \
 \
 
+### Courses taught this semester
+
+- MATH 1040 (Precalculus and Introduction to Differential Calculus)
+\
+\
+
 ### Courses taught previously
 
 - MATH 1020 (Business Calculus)
