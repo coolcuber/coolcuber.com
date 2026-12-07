@@ -8,10 +8,10 @@ title: Home
 ### About
 
 - I am a graduate student at Clemson University ([SMSS
-  page](https://www.clemson.edu/science/academics/departments/mathstat/about/profiles/rpgeorg){target="\_blank"})
+  page](https://www.clemson.edu/science/academics/departments/mathstat/about/profiles/rpgeorg))
 - My school email begins with `rpgeorg`
 - My GitHub handle is [@coolcuber](https://github.com/coolcuber)
-- You can also contact me at [irc://irc.libera.chat/coolcuber](https://libera.chat){target="\_blank"}
+- You can also contact me at [irc://irc.libera.chat/coolcuber](https://libera.chat)
 - My CV can be found [here](media/cv_public.pdf){target="\_blank"}
 \
 \
@@ -49,4 +49,4 @@ title: Home
 \
 
 Special thanks to the [Virginia Tech Linux and Unix Users
-Group](https://vtluug.org){target="\_blank"} for hosting this site.
+Group](https://vtluug.org) for hosting this site.
