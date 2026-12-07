@@ -14,3 +14,15 @@ h3 {
 p {
 	margin-top: 0px;
 }
+
+body {
+	width: fit-content;
+	max-width: min(100ch, 85%);
+	margin-inline: auto;
+	padding-inline: 1rem;
+}
+
+@media (max-width: 600px) {
+	width: fit-content;
+	max-width: 95%;
+}
