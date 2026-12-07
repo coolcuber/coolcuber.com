@@ -10,6 +10,7 @@ title: Home
 - I am a graduate student at Clemson University ([SMSS
   page](https://www.clemson.edu/science/academics/departments/mathstat/about/profiles/rpgeorg){target="\_blank"})
 - My school email begins with `rpgeorg`
+- My GitHub handle is [@coolcuber](https://github.com/coolcuber)
 - You can also contact me at [irc://irc.libera.chat/coolcuber](https://libera.chat){target="\_blank"}
 - My CV can be found [here](media/cv_public.pdf){target="\_blank"}
 \
