@@ -14,6 +14,7 @@ $(TARGETS): $(PAGE_DIR)/%.html: $(SOURCE_DIR)/%.md template.html $(PAGE_DIR)/sty
 	@[ -f "$@" ] && chmod a+w "$@" || true
 	@pandoc --to html \
 	   	-V "date:$(shell date +"%H:%M") on $(shell date +"%m/%d/%Y")" \
+		-V "link:https://github.com/coolcuber/coolcuber.com/blob/$(shell git rev-parse HEAD)/$<?plain=1" \
 		--template "template.html" \
 		"$<" \
 		-o "$@"
