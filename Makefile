@@ -9,7 +9,12 @@ TARGETS := $(patsubst $(SOURCE_DIR)/%.md,$(PAGE_DIR)/%.html,$(SOURCES))
 all: $(TARGETS)
 
 ifneq ($(strip $(TARGETS)),)
-$(TARGETS): $(PAGE_DIR)/%.html: $(SOURCE_DIR)/%.md template.html $(PAGE_DIR)/style.css
+$(TARGETS): $(PAGE_DIR)/%.html: $(SOURCE_DIR)/%.md template.html
+	@if ! [ -d $(PAGE_DIR) ]; then \
+		echo -n "Creating \"$(PAGE_DIR)/\"... "; \
+		mkdir -p $(PAGE_DIR); \
+		echo "done"; \
+	fi
 	@echo -n "Generating \"$@\"... "
 	@[ -f "$@" ] && chmod a+w "$@" || true
 	@pandoc --to html \
@@ -21,15 +26,3 @@ $(TARGETS): $(PAGE_DIR)/%.html: $(SOURCE_DIR)/%.md template.html $(PAGE_DIR)/sty
 	@chmod a-w "$@"
 	@echo "done"
 endif
-
-$(PAGE_DIR)/style.css: style.css
-	@if ! [ -d $(PAGE_DIR) ]; then \
-		echo -n "Creating \"$(PAGE_DIR)/\"... "; \
-		mkdir -p $(PAGE_DIR); \
-		echo "done"; \
-	fi
-	@echo -n "Copying \"style.css\" to \"$(PAGE_DIR)/style.css\"... "
-	@rm -f $(PAGE_DIR)/style.css
-	@cp style.css $(PAGE_DIR)/style.css
-	@chmod a-w $(PAGE_DIR)/style.css
-	@echo "done"

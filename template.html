@@ -8,6 +8,36 @@ $for(author-meta)$
   <meta name="author" content="$author-meta$" />
 $endfor$
 <link rel="stylesheet" href="style.css">
+<style>
+	body {
+		width: fit-content;
+		max-width: min(100ch, 85%);
+		margin-inline: auto;
+		padding-inline: 1rem;
+	}
+	
+	@media (max-width: 600px) {
+		width: fit-content;
+		max-width: 95%;
+	}
+
+	ul {
+		padding-left: 1em;
+		margin-top: 0em;
+	}
+	
+	li {
+		padding-left: 0.2em;
+	}
+	
+	h3 {
+		margin-bottom: 0.5em;
+	}
+	
+	p {
+		margin-top: 0px;
+	}
+</style>
 <meta name="keywords" content="coolcuber$for(keywords)$$keywords$$sep$, $endfor$" />
 $if(description-meta)$
   <meta name="description" content="$description-meta$" />
