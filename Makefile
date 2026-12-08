@@ -45,9 +45,12 @@ all: $(TARGETS)
 $(TARGETS): %: $(PAGE_DIR)/%
 
 $(PAGE_DIR)/%.html: $(SOURCE_DIR)/%.md template.html
-	@if ! [ -d $(PAGE_DIR) ]; then \
-		echo -n "Creating \"$(PAGE_DIR)/\"... "; \
-		mkdir -p $(PAGE_DIR); \
+	@if ! [ -d "$(PAGE_DIR)" ]; then \
+		echo -n "Creating \"$(PAGE_DIR)\"... "; \
+		mkdir -p "$(PAGE_DIR)"; \
+		echo "done"; \
+		echo -n "Symlinking \"$(SOURCE_DIR)/media\" -> \"$(PAGE_DIR)/media\"... "; \
+		ln -rs "$(SOURCE_DIR)/media" "$(PAGE_DIR)/media"; \
 		echo "done"; \
 	fi
 	@echo -n "Generating \"$@\"... "
