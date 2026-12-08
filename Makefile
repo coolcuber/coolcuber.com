@@ -1,3 +1,21 @@
+check-program = $(shell command -v $(1) >/dev/null 2>&1 && echo yes)
+
+ifneq ($(call check-program,pandoc), yes)
+$(error "pandoc is required to generate this site.")
+endif
+
+ifeq ($(call check-program,git), yes)
+ifneq ($(shell git rev-parse --is-inside-work-tree 2>&1), true)
+$(error "This site is meant to be generated from within its Git repository.")
+endif
+else
+$(error "git is required to generate this site.")
+endif
+
+ifneq ($(call check-program,perl), yes)
+$(error "perl is required to generate this site.")
+endif
+
 SOURCE_DIR ?= sources
 PAGE_DIR ?= pages-local
 
