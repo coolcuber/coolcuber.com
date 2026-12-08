@@ -21,13 +21,20 @@ PAGE_DIR ?= pages-local
 
 RELEASE ?= no
 ifeq (yes, $(RELEASE))
-ifneq ($(shell git merge-base --is-ancestor HEAD origin/main && echo yes), yes)
+ifneq ($(shell git merge-base --is-ancestor HEAD origin/main 2>&1 && echo yes), yes)
 $(error "The release site should only be built on an ancestor of origin/main!")
 endif
 PAGE_DIR = pages
 endif
 
-SOURCES := $(shell git ls-files -- ":(glob)$(SOURCE_DIR)/**/*.md")
+SOURCES := $(shell git ls-files -- ":(glob)$(SOURCE_DIR)/**/*.md" || echo "error")
+ifeq ($(SOURCES), )
+$(error "No source files found!")
+else
+ifeq ($(SOURCES), error)
+$(error "Error finding source files in $(SOURCE_DIR)")
+endif
+endif
 PAGES := $(patsubst $(SOURCE_DIR)/%.md,$(PAGE_DIR)/%.html,$(SOURCES))
 TARGETS := $(patsubst $(SOURCE_DIR)/%.md,%.html,$(SOURCES))
 
