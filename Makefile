@@ -1,15 +1,25 @@
-SOURCE_DIR = sources
+SOURCE_DIR ?= sources
+PAGE_DIR ?= pages-local
+
+RELEASE ?= no
+ifeq (yes, $(RELEASE))
+ifneq ($(shell git merge-base --is-ancestor HEAD origin/main && echo yes), yes)
+$(error "The release site should only be built on an ancestor of origin/main!")
+endif
 PAGE_DIR = pages
+endif
 
 SOURCES := $(shell git ls-files -- ":(glob)$(SOURCE_DIR)/**/*.md")
-TARGETS := $(patsubst $(SOURCE_DIR)/%.md,$(PAGE_DIR)/%.html,$(SOURCES))
+PAGES := $(patsubst $(SOURCE_DIR)/%.md,$(PAGE_DIR)/%.html,$(SOURCES))
+TARGETS := $(patsubst $(SOURCE_DIR)/%.md,%.html,$(SOURCES))
 
-.PHONY: all 
+.PHONY: all $(TARGETS)
 
 all: $(TARGETS)
 
-ifneq ($(strip $(TARGETS)),)
-$(TARGETS): $(PAGE_DIR)/%.html: $(SOURCE_DIR)/%.md template.html
+$(TARGETS): %: $(PAGE_DIR)/%
+
+$(PAGE_DIR)/%.html: $(SOURCE_DIR)/%.md template.html
 	@if ! [ -d $(PAGE_DIR) ]; then \
 		echo -n "Creating \"$(PAGE_DIR)/\"... "; \
 		mkdir -p $(PAGE_DIR); \
@@ -27,4 +37,3 @@ $(TARGETS): $(PAGE_DIR)/%.html: $(SOURCE_DIR)/%.md template.html
 		-o "$@"
 	@chmod a-w "$@"
 	@echo "done"
-endif
