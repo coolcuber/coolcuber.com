@@ -17,11 +17,13 @@ $(TARGETS): $(PAGE_DIR)/%.html: $(SOURCE_DIR)/%.md template.html
 	fi
 	@echo -n "Generating \"$@\"... "
 	@[ -f "$@" ] && chmod a+w "$@" || true
-	@pandoc --to html \
+	@perl -0pe 's/\n{3,}/"\n\\" x (length($$&)-1) . "\n\n"/ge' "$<" \
+	| pandoc \
+		-f markdown \
+		--to html \
 	   	-V "date:$(shell date +"%H:%M") on $(shell date +"%m/%d/%Y")" \
 		-V "link:https://github.com/coolcuber/coolcuber.com/blob/$(shell git rev-parse HEAD)/$<?plain=1" \
 		--template "template.html" \
-		"$<" \
 		-o "$@"
 	@chmod a-w "$@"
 	@echo "done"
