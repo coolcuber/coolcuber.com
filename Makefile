@@ -44,7 +44,7 @@ all: $(TARGETS)
 
 $(TARGETS): %: $(PAGE_DIR)/%
 
-$(PAGE_DIR)/%.html: $(SOURCE_DIR)/%.md template.html
+$(PAGE_DIR)/%.html: $(SOURCE_DIR)/%.md template.html style.css
 	@if ! [ -d "$(PAGE_DIR)" ]; then \
 		echo -n "Creating \"$(PAGE_DIR)\"... "; \
 		mkdir -p "$(PAGE_DIR)"; \
@@ -62,6 +62,8 @@ $(PAGE_DIR)/%.html: $(SOURCE_DIR)/%.md template.html
 	   	-V "date:$(shell date +"%H:%M") on $(shell date +"%m/%d/%Y")" \
 		-V "link:https://github.com/coolcuber/coolcuber.com/blob/$(shell git rev-parse HEAD)/$<?plain=1" \
 		--template "template.html" \
+		--css "style.css" \
+		--embed-resources \
 		-o "$@"
 	@chmod a-w "$@"
 	@echo "done"
