@@ -5,6 +5,11 @@ body {
 	padding-inline: 1rem;
 }
 
+img {
+	max-width: min(100ch, 85%);
+	height: auto;
+}
+
 @media (max-width: 600px) {
 	width: fit-content;
 	max-width: 95%;
