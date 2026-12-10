@@ -57,7 +57,7 @@ $(PAGE_DIR)/%.html: $(SOURCE_DIR)/%.md template.html style.css
 	@[ -f "$@" ] && chmod a+w "$@" || true
 	@perl -0pe 's/\n{3,}/"\n\\" x (length($$&)-1) . "\n\n"/ge' "$<" \
 	| pandoc \
-		-f markdown \
+		-f markdown+rebase_relative_paths \
 		--to html \
 	   	-V "date:$(shell date +"%H:%M") on $(shell date +"%m/%d/%Y")" \
 		-V "link:https://github.com/coolcuber/coolcuber.com/blob/$(shell git rev-parse HEAD)/$<?plain=1" \
@@ -66,5 +66,8 @@ $(PAGE_DIR)/%.html: $(SOURCE_DIR)/%.md template.html style.css
 		--embed-resources \
 		--resource-path="$(SOURCE_DIR)" \
 		-o "$@"
+	@if ! [ "$(RELEASE)" = "yes" ]; then \
+		sed -E -i "s|(href\|src)=\"/|\1=\"$$(pwd)/$(PAGE_DIR)/|g" "$@"; \
+	fi
 	@chmod a-w "$@"
 	@echo "done"
