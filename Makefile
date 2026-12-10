@@ -64,6 +64,7 @@ $(PAGE_DIR)/%.html: $(SOURCE_DIR)/%.md template.html style.css
 		--template "template.html" \
 		--css "style.css" \
 		--embed-resources \
+		--resource-path="$(SOURCE_DIR)" \
 		-o "$@"
 	@chmod a-w "$@"
 	@echo "done"
