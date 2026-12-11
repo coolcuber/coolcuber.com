@@ -62,7 +62,7 @@ $(PAGE_DIR)/%.html: $(SOURCE_DIR)/%.md template.html style.css $(SCRIPTS)
 	| pandoc \
 		-f markdown+rebase_relative_paths \
 		--to html \
-	   	-V "date:$(shell date +"%H:%M") on $(shell date +"%m/%d/%Y")" \
+		-V "date:$(shell date +"%H:%M") on $(shell date +"%m/%d/%Y")" \
 		-V "link:https://github.com/coolcuber/coolcuber.com/blob/$(shell git rev-parse HEAD)/$<?plain=1" \
 		--template "template.html" \
 		--resource-path="$(SOURCE_DIR)" \
