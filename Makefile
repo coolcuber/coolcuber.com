@@ -97,7 +97,6 @@ $(PAGE_DIR)/%: $(SOURCE_DIR)/%
 	@mkdir -p "$(shell dirname $@)"
 	@echo -n "Copying \"$<\" to \"$@\"... "
 	@cp -f "$<" "$@"
-	@chmod a-w "$@"
 	@echo "done"
 
 cleandeps:
