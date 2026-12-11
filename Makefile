@@ -17,6 +17,7 @@ $(error "perl is required to generate this site.")
 endif
 
 SOURCE_DIR ?= sources
+SCRIPT_DIR ?= scripts
 PAGE_DIR ?= pages-local
 
 RELEASE ?= no
@@ -38,13 +39,15 @@ endif
 PAGES := $(patsubst $(SOURCE_DIR)/%.md,$(PAGE_DIR)/%.html,$(SOURCES))
 TARGETS := $(patsubst $(SOURCE_DIR)/%.md,%.html,$(SOURCES))
 
+SCRIPTS := $(shell git ls-files -- ":(glob)$(SCRIPT_DIR)/**/*" || echo "error")
+
 .PHONY: all $(TARGETS)
 
 all: $(TARGETS)
 
 $(TARGETS): %: $(PAGE_DIR)/%
 
-$(PAGE_DIR)/%.html: $(SOURCE_DIR)/%.md template.html style.css
+$(PAGE_DIR)/%.html: $(SOURCE_DIR)/%.md template.html style.css $(SCRIPTS)
 	@if ! [ -d "$(PAGE_DIR)" ]; then \
 		echo -n "Creating \"$(PAGE_DIR)\"... "; \
 		mkdir -p "$(PAGE_DIR)"; \
@@ -62,9 +65,8 @@ $(PAGE_DIR)/%.html: $(SOURCE_DIR)/%.md template.html style.css
 	   	-V "date:$(shell date +"%H:%M") on $(shell date +"%m/%d/%Y")" \
 		-V "link:https://github.com/coolcuber/coolcuber.com/blob/$(shell git rev-parse HEAD)/$<?plain=1" \
 		--template "template.html" \
-		--css "style.css" \
-		--embed-resources \
 		--resource-path="$(SOURCE_DIR)" \
+		--lua-filter=scripts/filter.lua \
 		-o "$@"
 	@if ! [ "$(RELEASE)" = "yes" ]; then \
 		sed -E -i "s|(href\|src)=\"/|\1=\"$$(pwd)/$(PAGE_DIR)/|g" "$@"; \
