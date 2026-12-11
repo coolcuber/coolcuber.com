@@ -41,21 +41,14 @@ TARGETS := $(patsubst $(SOURCE_DIR)/%.md,%.html,$(SOURCES))
 
 SCRIPTS := $(shell git ls-files -- ":(glob)$(SCRIPT_DIR)/**/*" || echo "error")
 
-.PHONY: all $(TARGETS)
+.PHONY: all $(TARGETS) assets
 
-all: $(TARGETS)
+all: $(TARGETS) assets
 
 $(TARGETS): %: $(PAGE_DIR)/%
 
-$(PAGE_DIR)/%.html: $(SOURCE_DIR)/%.md template.html style.css $(SCRIPTS)
-	@if ! [ -d "$(PAGE_DIR)" ]; then \
-		echo -n "Creating \"$(PAGE_DIR)\"... "; \
-		mkdir -p "$(PAGE_DIR)"; \
-		echo "done"; \
-		echo -n "Symlinking \"$(SOURCE_DIR)/media\" -> \"$(PAGE_DIR)/media\"... "; \
-		ln -rs "$(SOURCE_DIR)/media" "$(PAGE_DIR)/media"; \
-		echo "done"; \
-	fi
+$(PAGE_DIR)/%.html: $(SOURCE_DIR)/%.md template.html style.css $(SCRIPTS) $(SOURCE_DIR)/media
+	@mkdir -p "$(PAGE_DIR)"
 	@echo -n "Generating \"$@\"... "
 	@[ -f "$@" ] && chmod a+w "$@" || true
 	@perl -0pe 's/\n{3,}/"\n\\" x (length($$&)-1) . "\n\n"/ge' "$<" \
@@ -72,4 +65,17 @@ $(PAGE_DIR)/%.html: $(SOURCE_DIR)/%.md template.html style.css $(SCRIPTS)
 		sed -E -i "s|(href\|src)=\"/|\1=\"$$(pwd)/$(PAGE_DIR)/|g" "$@"; \
 	fi
 	@chmod a-w "$@"
+	@echo "done"
+
+assets: $(PAGE_DIR)/favicon.ico $(SOURCE_DIR)/media
+	@if ! [ -L "$(PAGE_DIR)/media" ]; then \
+		echo -n "Symlinking \"$(PAGE_DIR)/media\" -> \"$(SOURCE_DIR)/media\"... "; \
+		ln -rs "$(SOURCE_DIR)/media" "$(PAGE_DIR)/media"; \
+		echo "done"; \
+	fi
+
+$(PAGE_DIR)/favicon.%: $(SOURCE_DIR)/favicon.%
+	@mkdir -p "$(PAGE_DIR)"
+	@echo -n "Copying \"$<\" to \"$@\"... "
+	@cp -f "$<" "$@"
 	@echo "done"
