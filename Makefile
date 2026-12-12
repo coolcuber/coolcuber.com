@@ -23,6 +23,8 @@ endif
 SOURCE_DIR ?= sources
 SCRIPT_DIR ?= scripts
 PAGE_DIR ?= pages-local
+DEPS_DIR ?= .deps
+
 
 RELEASE ?= no
 ifeq (yes, $(RELEASE))
@@ -40,25 +42,39 @@ ifeq ($(SOURCES), error)
 $(error "Error finding source files in $(SOURCE_DIR)")
 endif
 endif
+
 PAGES := $(patsubst $(SOURCE_DIR)/%.md,$(PAGE_DIR)/%.html,$(SOURCES))
 TARGETS := $(patsubst $(SOURCE_DIR)/%.md,%.html,$(SOURCES))
 
 SCRIPTS := $(shell git ls-files -- ":(glob)$(SCRIPT_DIR)/**/*" || echo "error")
 
-.PHONY: all $(TARGETS) clean assets
+.PHONY: all $(TARGETS) clean
 
-all: $(TARGETS) assets
+all: $(TARGETS)
+
+$(TARGETS): %.html: $(PAGE_DIR)/%.html $(DEPS_DIR)/%.mk
+
+DEPS := $(patsubst %.html,$(DEPS_DIR)/%.mk,$(TARGETS))
+
+-include $(DEPS)
+
+$(DEPS_DIR)/%.mk: $(SOURCE_DIR)/%.md
+	@mkdir -p "$(DEPS_DIR)" "$(PAGE_DIR)"
+	@perl -ne 'while (/\[.*?\]\((.*?)\)/g) { print "$$1\n" }' "$<" \
+		| (grep -Ev '^.*:|\.html$$' || echo "") \
+		| sed -E -e "s|^([^/])|$(shell dirname "$<")/\1|g" -e "s|^/|$(SOURCE_DIR)/|g" \
+		| sed -E -e 's|^$(SOURCE_DIR)|$$(PAGE_DIR)|g' \
+		| tr "\n" " " \
+		| sed 's|^|$(patsubst $(DEPS_DIR)/%.mk,$$(DEPS_DIR)/.%.html.stamp,$@): |' \
+		> "$@"
+	@echo -e "\n\t@touch \"\$$@\"" >> "$@"
 
 TEMPLATE ?= $(SOURCE_DIR)/template.html
-STYLE ?= $(SOURCE_DIR)/style.css
-MEDIA ?= $(SOURCE_DIR)/media
 
 export SOURCE_DIR
 export STYLE_FILE = $(STYLE)
 
-$(TARGETS): %: $(PAGE_DIR)/%
-
-$(PAGE_DIR)/%.html: $(SOURCE_DIR)/%.md $(TEMPLATE) $(STYLE) $(SCRIPTS) $(MEDIA)
+$(PAGE_DIR)/%.html: $(SOURCE_DIR)/%.md $(DEPS_DIR)/.%.html.stamp $(TEMPLATE) $(STYLE) $(SCRIPTS)
 	@mkdir -p "$(PAGE_DIR)"
 	@echo -n "Generating \"$@\"... "
 	@[ -f "$@" ] && chmod a+w "$@" || true
@@ -78,26 +94,22 @@ $(PAGE_DIR)/%.html: $(SOURCE_DIR)/%.md $(TEMPLATE) $(STYLE) $(SCRIPTS) $(MEDIA)
 	@chmod a-w "$@"
 	@echo "done"
 
-assets: $(PAGE_DIR)/favicon.ico $(MEDIA)
-	@if ! [ -L "$(PAGE_DIR)/media" ]; then \
-		echo -n "Symlinking \"$(PAGE_DIR)/media\" -> \"$(MEDIA)\"... "; \
-		ln -rs "$(MEDIA)" "$(PAGE_DIR)/media"; \
-		echo "done"; \
-	fi
-
-$(PAGE_DIR)/favicon.%: $(SOURCE_DIR)/favicon.%
-	@mkdir -p "$(PAGE_DIR)"
+$(PAGE_DIR)/%: $(SOURCE_DIR)/%
+	@mkdir -p "$(shell dirname $@)"
 	@echo -n "Copying \"$<\" to \"$@\"... "
 	@cp -f "$<" "$@"
+	@chmod a-w "$@"
 	@echo "done"
 
-clean:
+cleandeps:
+	@echo -n "Cleaning \"$(DEPS_DIR)/\"... "
+	@rm -r "$(DEPS_DIR)"
+	@echo "done"
+
+clean: cleandeps
 	@if ! [ "$(RELEASE)" = "yes" ]; then \
 		echo -n "Cleaning \"$(PAGE_DIR)/\"... "; \
 		chmod -R ug+w "$(PAGE_DIR)"; \
 		rm -r "$(PAGE_DIR)"; \
 		echo "done"; \
 	fi
-	@echo -n "Cleaning \"$(DEPS_DIR)/\"... "
-	@rm -r "$(DEPS_DIR)"
-	@echo "done"
