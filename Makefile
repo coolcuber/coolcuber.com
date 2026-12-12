@@ -45,7 +45,7 @@ TARGETS := $(patsubst $(SOURCE_DIR)/%.md,%.html,$(SOURCES))
 
 SCRIPTS := $(shell git ls-files -- ":(glob)$(SCRIPT_DIR)/**/*" || echo "error")
 
-.PHONY: all $(TARGETS) assets
+.PHONY: all $(TARGETS) clean assets
 
 all: $(TARGETS) assets
 
@@ -89,4 +89,15 @@ $(PAGE_DIR)/favicon.%: $(SOURCE_DIR)/favicon.%
 	@mkdir -p "$(PAGE_DIR)"
 	@echo -n "Copying \"$<\" to \"$@\"... "
 	@cp -f "$<" "$@"
+	@echo "done"
+
+clean:
+	@if ! [ "$(RELEASE)" = "yes" ]; then \
+		echo -n "Cleaning \"$(PAGE_DIR)/\"... "; \
+		chmod -R ug+w "$(PAGE_DIR)"; \
+		rm -r "$(PAGE_DIR)"; \
+		echo "done"; \
+	fi
+	@echo -n "Cleaning \"$(DEPS_DIR)/\"... "
+	@rm -r "$(DEPS_DIR)"
 	@echo "done"
