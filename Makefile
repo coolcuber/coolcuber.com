@@ -45,9 +45,15 @@ SCRIPTS := $(shell git ls-files -- ":(glob)$(SCRIPT_DIR)/**/*" || echo "error")
 
 all: $(TARGETS) assets
 
+TEMPLATE ?= $(SOURCE_DIR)/template.html
+STYLE ?= $(SOURCE_DIR)/style.css
+MEDIA ?= $(SOURCE_DIR)/media
+
+export STYLE_FILE = $(STYLE)
+
 $(TARGETS): %: $(PAGE_DIR)/%
 
-$(PAGE_DIR)/%.html: $(SOURCE_DIR)/%.md template.html style.css $(SCRIPTS) $(SOURCE_DIR)/media
+$(PAGE_DIR)/%.html: $(SOURCE_DIR)/%.md $(TEMPLATE) $(STYLE) $(SCRIPTS) $(MEDIA)
 	@mkdir -p "$(PAGE_DIR)"
 	@echo -n "Generating \"$@\"... "
 	@[ -f "$@" ] && chmod a+w "$@" || true
@@ -57,7 +63,7 @@ $(PAGE_DIR)/%.html: $(SOURCE_DIR)/%.md template.html style.css $(SCRIPTS) $(SOUR
 		--to html \
 		-V "date:$(shell date +"%H:%M") on $(shell date +"%m/%d/%Y")" \
 		-V "link:https://github.com/coolcuber/coolcuber.com/blob/$(shell git rev-parse HEAD)/$<?plain=1" \
-		--template "template.html" \
+		--template "$(TEMPLATE)" \
 		--resource-path="$(SOURCE_DIR)" \
 		--lua-filter=scripts/filter.lua \
 		-o "$@"
@@ -67,10 +73,10 @@ $(PAGE_DIR)/%.html: $(SOURCE_DIR)/%.md template.html style.css $(SCRIPTS) $(SOUR
 	@chmod a-w "$@"
 	@echo "done"
 
-assets: $(PAGE_DIR)/favicon.ico $(SOURCE_DIR)/media
+assets: $(PAGE_DIR)/favicon.ico $(MEDIA)
 	@if ! [ -L "$(PAGE_DIR)/media" ]; then \
-		echo -n "Symlinking \"$(PAGE_DIR)/media\" -> \"$(SOURCE_DIR)/media\"... "; \
-		ln -rs "$(SOURCE_DIR)/media" "$(PAGE_DIR)/media"; \
+		echo -n "Symlinking \"$(PAGE_DIR)/media\" -> \"$(MEDIA)\"... "; \
+		ln -rs "$(MEDIA)" "$(PAGE_DIR)/media"; \
 		echo "done"; \
 	fi
 
