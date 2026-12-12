@@ -31,7 +31,10 @@ title: Home
 - If you need help with anything Linux-related, feel free to email me (see above).
 - Feel free to reach about any of the Nixpkgs packages under my care.
 - [Software I recommend](software.html)
-- [Great cat picture](media/cattop.jpg){target="\_blank"}
+
+
+[![](media/perl/perl_laptop.jpg)](/perl.html)
+
 
 
 Special thanks to the [Virginia Tech Linux and Unix Users Group](https://vtluug.org) for hosting this site.
