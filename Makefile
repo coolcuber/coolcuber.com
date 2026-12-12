@@ -16,6 +16,10 @@ ifneq ($(call check-program,perl), yes)
 $(error "perl is required to generate this site.")
 endif
 
+ifneq ($(call check-program,identify), yes)
+$(error "identify (from ImageMagick) is required to generate this site.")
+endif
+
 SOURCE_DIR ?= sources
 SCRIPT_DIR ?= scripts
 PAGE_DIR ?= pages-local
@@ -49,6 +53,7 @@ TEMPLATE ?= $(SOURCE_DIR)/template.html
 STYLE ?= $(SOURCE_DIR)/style.css
 MEDIA ?= $(SOURCE_DIR)/media
 
+export SOURCE_DIR
 export STYLE_FILE = $(STYLE)
 
 $(TARGETS): %: $(PAGE_DIR)/%
