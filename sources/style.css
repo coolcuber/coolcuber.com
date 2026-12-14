@@ -19,3 +19,19 @@ img {
 a {
 	text-decoration: none;
 }
+
+ul.navbar {
+	list-style-type: none;
+	margin: 0;
+	padding: 0;
+}
+
+li.navitem {
+	float:left;
+	padding-left: 1rem;
+	padding-right: 1rem;
+	a.active {
+		font-weight: bold;
+		text-decoration: underline;
+	}
+}

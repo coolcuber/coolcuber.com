@@ -75,7 +75,8 @@ $(PAGE_DIR)/%.html: $(SOURCE_DIR)/%.md $(DEPS_DIR)/.%.html.stamp $(PAGE_DEPS)
 		--template "$(TEMPLATE)" \
 		--resource-path="$(SOURCE_DIR)" \
 		--lua-filter=scripts/filter.lua \
-		-o "$@"
+	| sed '0,\|href="/$*.html"|s||class="active" &|' \
+	> "$@"
 	@if ! [ "$(RELEASE)" = "yes" ]; then \
 		sed -E -i "s|(href\|src)=\"/|\1=\"$$(pwd)/$(PAGE_DIR)/|g" "$@"; \
 	fi
