@@ -44,8 +44,12 @@ endif
 
 PAGES := $(patsubst $(SOURCE_DIR)/%.md,$(PAGE_DIR)/%.html,$(SOURCES))
 TARGETS := $(patsubst $(SOURCE_DIR)/%.md,%.html,$(SOURCES))
+DEPS := $(patsubst %.html,$(DEPS_DIR)/%.mk,$(TARGETS))
 
 SCRIPTS := $(shell git ls-files -- ":(glob)$(SCRIPT_DIR)/**/*" || echo "error")
+TEMPLATE ?= $(SOURCE_DIR)/template.html
+STYLE ?= $(SOURCE_DIR)/style.css
+PAGE_DEPS := $(TEMPLATE) $(STYLE) $(SCRIPTS)
 
 .PHONY: all $(TARGETS) clean
 
@@ -53,28 +57,8 @@ all: $(TARGETS)
 
 $(TARGETS): %.html: $(PAGE_DIR)/%.html $(DEPS_DIR)/%.mk
 
-DEPS := $(patsubst %.html,$(DEPS_DIR)/%.mk,$(TARGETS))
-
--include $(DEPS)
-
-$(DEPS_DIR)/%.mk: $(SOURCE_DIR)/%.md
-	@mkdir -p "$(DEPS_DIR)" "$(PAGE_DIR)"
-	@perl -ne 'while (/\[.*?\]\((.*?)\)/g) { print "$$1\n" }' "$<" \
-		| (grep -Ev '^.*:|\.html$$' || echo "") \
-		| sed -E -e "s|^([^/])|$(shell dirname "$<")/\1|g" -e "s|^/|$(SOURCE_DIR)/|g" \
-		| sed -E -e 's|^$(SOURCE_DIR)|$$(PAGE_DIR)|g' \
-		| tr "\n" " " \
-		| sed 's|^|$(patsubst $(DEPS_DIR)/%.mk,$$(DEPS_DIR)/.%.html.stamp,$@): |' \
-		> "$@"
-	@echo -e "\n\t@touch \"\$$@\"" >> "$@"
-
-TEMPLATE ?= $(SOURCE_DIR)/template.html
-STYLE ?= $(SOURCE_DIR)/style.css
-PAGE_DEPS := $(TEMPLATE) $(STYLE) $(SCRIPTS)
-
 export SOURCE_DIR
-export STYLE_FILE = $(STYLE)
-
+export STYLE_FILE = $(SOURCE_DIR)/style.css
 $(PAGE_DIR)/%.html: $(SOURCE_DIR)/%.md $(DEPS_DIR)/.%.html.stamp $(PAGE_DEPS)
 	@mkdir -p "$(PAGE_DIR)"
 	@echo -n "Generating \"$@\"... "
@@ -95,6 +79,17 @@ $(PAGE_DIR)/%.html: $(SOURCE_DIR)/%.md $(DEPS_DIR)/.%.html.stamp $(PAGE_DEPS)
 	@chmod a-w "$@"
 	@echo "done"
 
+$(DEPS_DIR)/%.mk: $(SOURCE_DIR)/%.md
+	@mkdir -p "$(DEPS_DIR)" "$(PAGE_DIR)"
+	@perl -ne 'while (/\[.*?\]\((.*?)\)/g) { print "$$1\n" }' "$<" \
+		| (grep -Ev '^.*:|\.html$$' || echo "") \
+		| sed -E -e "s|^([^/])|$(shell dirname "$<")/\1|g" -e "s|^/|$(SOURCE_DIR)/|g" \
+		| sed -E -e 's|^$(SOURCE_DIR)|$$(PAGE_DIR)|g' \
+		| tr "\n" " " \
+		| sed 's|^|$(patsubst $(DEPS_DIR)/%.mk,$$(DEPS_DIR)/.%.html.stamp,$@): |' \
+		> "$@"
+	@echo -e "\n\t@touch \"\$$@\"" >> "$@"
+
 $(PAGE_DIR)/%: $(SOURCE_DIR)/%
 	@mkdir -p "$(shell dirname $@)"
 	@echo -n "Copying \"$<\" to \"$@\"... "
@@ -114,3 +109,5 @@ clean: cleandeps
 		rm -r "$(PAGE_DIR)"; \
 		echo "done"; \
 	fi
+
+-include $(DEPS)
