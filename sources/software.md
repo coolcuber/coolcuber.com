@@ -10,6 +10,7 @@ Here are a few common tasks for most students and academics, along with the prog
 All are free (as in *freedom*) unless stated otherwise.
 Not all of these are things I use daily, and some aren\'t even my favorite in their categories, but they are pieces of software that I always recommend highly.
 
+## General Software
 #### Calculator/CAS: [Sagemath](https://www.sagemath.org/)
 - Built on top of Python
 - Good for quick calculations and detailed computations
@@ -34,21 +35,23 @@ Not all of these are things I use daily, and some aren\'t even my favorite in th
 or existing PDF
 - Works great in lecture environments
 
+## Operating Systems
 Although these aren\'t quite everyday tasks, here are some more
 recommendations:
 
-#### Operating System: [OpenSUSE Leap](https://get.opensuse.org/leap)
+#### Desktop/Laptop: [OpenSUSE Leap](https://get.opensuse.org/leap)
 - Great for beginners
 - Stable
 - Easy to install and maintain
 - Long term support (at least the next two years for Leap 16.0)
 
-#### Tablet OS: [LineageOS](https://lineageos.org/)
+#### Tablet: [LineageOS](https://lineageos.org/)
 - Easy install
 - Supports lots of devices
 - Great on "bargain" devices left behind by time
 - Just works
 
+## Tablet Apps
 Here are some tablet applications I recommend; they all definitely run on Android devices, and may or may not run on other devices.
 Most can be found on [F-Droid](https://f-droid.org/en/) and some may be on the regular app stores as well.
 
