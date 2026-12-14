@@ -20,8 +20,8 @@ ifneq ($(call check-program,identify), yes)
 $(error "identify (from ImageMagick) is required to generate this site.")
 endif
 
-SOURCE_DIR ?= sources
-SCRIPT_DIR ?= scripts
+SOURCE_DIR = sources
+SCRIPT_DIR = scripts
 PAGE_DIR ?= pages-local
 DEPS_DIR ?= .deps
 
@@ -50,8 +50,8 @@ SCRIPTS := $(shell git ls-files -- ":(glob)$(SCRIPT_DIR)/**/*" || echo "error")
 ifeq ($(SOURCES), error)
 $(error "Error finding source files in $(SOURCE_DIR)")
 endif
-TEMPLATE ?= $(SOURCE_DIR)/template.html
-STYLE ?= $(SOURCE_DIR)/style.css
+TEMPLATE = $(SOURCE_DIR)/template.html
+STYLE = $(SOURCE_DIR)/style.css
 PAGE_DEPS := $(TEMPLATE) $(STYLE) $(SCRIPTS)
 
 .PHONY: all $(TARGETS) clean
