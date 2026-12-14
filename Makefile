@@ -47,6 +47,9 @@ TARGETS := $(patsubst $(SOURCE_DIR)/%.md,%.html,$(SOURCES))
 DEPS := $(patsubst %.html,$(DEPS_DIR)/%.mk,$(TARGETS))
 
 SCRIPTS := $(shell git ls-files -- ":(glob)$(SCRIPT_DIR)/**/*" || echo "error")
+ifeq ($(SOURCES), error)
+$(error "Error finding source files in $(SOURCE_DIR)")
+endif
 TEMPLATE ?= $(SOURCE_DIR)/template.html
 STYLE ?= $(SOURCE_DIR)/style.css
 PAGE_DEPS := $(TEMPLATE) $(STYLE) $(SCRIPTS)
