@@ -4,7 +4,7 @@ description: coolcuber's recommended software
 title: Software
 ---
 
-# Software I recommend
+# Software I Recommend
 
 ***
 
