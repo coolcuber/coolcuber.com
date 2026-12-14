@@ -17,7 +17,6 @@ Not all of these are things I use daily, and some aren\'t even my favorite in th
 - Has convenient representations of most common algebraic structures
 
 #### Text editing: [Vim](https://www.vim.org/)
-
 - Modal text editor
 - Highly customizable
 - Dedicated online community
@@ -25,49 +24,41 @@ Not all of these are things I use daily, and some aren\'t even my favorite in th
 - [Neovim](https://neovim.io/) is a great (and very compatible) "modern" alternative
 
 #### Reading PDFs: [Zathura](https://pwmt.org/projects/zathura/)
-
 - Lightweight
 - Vim-like commands/navigation
 - Distraction-free experience
 
 #### Annotating PDFs (drawing): [Xournal++](https://xournalpp.github.io/)
-
 - Very easy to use
 - Provides basic tools to draw, overlay text, or create shapes on a new
 or existing PDF
 - Works great in lecture environments
 
-
 Although these aren\'t quite everyday tasks, here are some more
 recommendations:
 
 #### Operating System: [OpenSUSE Leap](https://get.opensuse.org/leap)
-
 - Great for beginners
 - Stable
 - Easy to install and maintain
 - Long term support (at least the next two years for Leap 16.0)
 
 #### Tablet OS: [LineageOS](https://lineageos.org/)
-
 - Easy install
 - Supports lots of devices
 - Great on "bargain" devices left behind by time
 - Just works
 
-
 Here are some tablet applications I recommend; they all definitely run on Android devices, and may or may not run on other devices.
 Most can be found on [F-Droid](https://f-droid.org/en/) and some may be on the regular app stores as well.
 
 #### Whiteboard: [Linwood Butterfly](https://butterfly.linwood.dev/)
-
 - Little configuration required
 - Dark mode support
 - Works well for quick and for extended thoughts
 - Great for brainstorming/outlining proofs :)
 
 #### Note Taking: [Saber](https://saber.adil.hanney.org/)
-
 - Easy to use
 - Dark mode support
 - Easy to convert notes to PDF
