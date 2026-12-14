@@ -25,7 +25,6 @@ SCRIPT_DIR ?= scripts
 PAGE_DIR ?= pages-local
 DEPS_DIR ?= .deps
 
-
 RELEASE ?= no
 ifeq (yes, $(RELEASE))
 ifneq ($(shell git merge-base --is-ancestor HEAD origin/main 2>&1 && echo yes), yes)
@@ -70,11 +69,13 @@ $(DEPS_DIR)/%.mk: $(SOURCE_DIR)/%.md
 	@echo -e "\n\t@touch \"\$$@\"" >> "$@"
 
 TEMPLATE ?= $(SOURCE_DIR)/template.html
+STYLE ?= $(SOURCE_DIR)/style.css
+PAGE_DEPS := $(TEMPLATE) $(STYLE) $(SCRIPTS)
 
 export SOURCE_DIR
 export STYLE_FILE = $(STYLE)
 
-$(PAGE_DIR)/%.html: $(SOURCE_DIR)/%.md $(DEPS_DIR)/.%.html.stamp $(TEMPLATE) $(STYLE) $(SCRIPTS)
+$(PAGE_DIR)/%.html: $(SOURCE_DIR)/%.md $(DEPS_DIR)/.%.html.stamp $(PAGE_DEPS)
 	@mkdir -p "$(PAGE_DIR)"
 	@echo -n "Generating \"$@\"... "
 	@[ -f "$@" ] && chmod a+w "$@" || true
