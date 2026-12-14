@@ -6,9 +6,13 @@ title: Software
 
 # Software I recommend
 
+***
+
 Here are a few common tasks for most students and academics, along with the programs I recommend for them.
 All are free (as in *freedom*) unless stated otherwise.
 Not all of these are things I use daily, and some aren\'t even my favorite in their categories, but they are pieces of software that I always recommend highly.
+
+***
 
 ## General Software
 #### Calculator/CAS: [Sagemath](https://www.sagemath.org/)
@@ -35,6 +39,8 @@ Not all of these are things I use daily, and some aren\'t even my favorite in th
 or existing PDF
 - Works great in lecture environments
 
+***
+
 ## Operating Systems
 Although these aren\'t quite everyday tasks, here are some more
 recommendations:
@@ -50,6 +56,8 @@ recommendations:
 - Supports lots of devices
 - Great on "bargain" devices left behind by time
 - Just works
+
+***
 
 ## Tablet Apps
 Here are some tablet applications I recommend; they all definitely run on Android devices, and may or may not run on other devices.
