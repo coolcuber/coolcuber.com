@@ -14,7 +14,7 @@ title: Home
 - My school email begins with `rpgeorg`
 - My GitHub handle is [@coolcuber](https://github.com/coolcuber)
 - You can also contact me at [irc://irc.libera.chat/coolcuber](https://libera.chat)
-- My CV can be found [here](media/cv_public.pdf){target="\_blank"}
+- My CV can be found [here](media/cv_public.pdf)
 
 ***
 
