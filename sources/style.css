@@ -7,7 +7,7 @@ body {
 }
 
 img {
-	max-width: min(100ch, 85%);
+	max-width: 100%;
 	height: auto;
 }
 
