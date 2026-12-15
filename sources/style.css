@@ -24,18 +24,33 @@ a:hover {
 	text-decoration: underline;
 }
 
+ul {
+	margin-top: 0rem;
+}
+
 ul.navbar {
 	list-style-type: none;
+	padding: 0 0 0.5rem 0;
 	margin: 0;
-	padding: 0;
 }
 
 li.navitem {
 	float:left;
-	padding-left: 1rem;
-	padding-right: 1rem;
+	padding: 0 1rem;
 	a.active {
 		font-weight: bold;
 		text-decoration: underline;
 	}
+}
+
+h1, h2, h3, h4, p {
+	margin: 1rem 0;
+}
+
+h3, h4 {
+	margin-bottom: 0.25rem;
+}
+
+hr {
+	margin: 0;
 }
