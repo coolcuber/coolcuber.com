@@ -30,6 +30,9 @@ ifeq (yes, $(RELEASE))
 ifneq ($(shell git merge-base --is-ancestor HEAD origin/main 2>&1 && echo yes), yes)
 $(error "The release site should only be built on an ancestor of origin/main!")
 endif
+ifneq ($(shell git ls-files --modified), )
+$(error "There are tracked files with uncommitted changes!")
+endif
 PAGE_DIR = pages
 endif
 
