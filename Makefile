@@ -59,7 +59,7 @@ PAGE_DEPS := $(TEMPLATE) $(STYLE) $(SCRIPTS)
 
 .PHONY: all $(TARGETS) clean
 
-all: $(TARGETS)
+all: $(TARGETS) $(PAGE_DIR)/favicon.ico
 
 $(TARGETS): %.html: $(PAGE_DIR)/%.html $(DEPS_DIR)/%.mk
 
