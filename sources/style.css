@@ -1,9 +1,17 @@
+:root {
+	--link-color: light-dark(#0051BA, #1e8aff);
+	--fg-color: light-dark(#000000, #e1e1e1);
+	--bg-color: light-dark(#ffffff, #131313);
+	background-color: var(--bg-color);
+}
+
 body {
 	font-family: 'Courier New', monospace;
 	line-height: 1.4;
 	width: fit-content;
 	max-width: min(100ch, 85%);
 	margin-inline: auto;
+	color: var(--fg-color);
 }
 
 img {
@@ -21,12 +29,14 @@ img {
 
 a {
 	text-decoration: none;
+	color: var(--link-color);
 }
 
 a:visited {
 	img {
 		border: 1px solid #808080;
 	}
+	color: var(--link-color);
 }
 
 a:hover {
