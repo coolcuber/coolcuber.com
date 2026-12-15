@@ -8,7 +8,6 @@
 body {
 	font-family: 'Verdana', sans-serif;
 	line-height: 1.4;
-	width: fit-content;
 	max-width: min(100ch, 85%);
 	margin-inline: auto;
 	color: var(--fg-color);
