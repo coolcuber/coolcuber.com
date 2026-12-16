@@ -20,10 +20,10 @@ ifneq ($(call check-program,identify), yes)
 $(error "identify (from ImageMagick) is required to generate this site.")
 endif
 
-SOURCE_DIR = sources
-SCRIPT_DIR = scripts
-PAGE_DIR ?= pages-local
-DEPS_DIR ?= .deps
+SOURCE := sources
+SCRIPTS := scripts
+OUTPUT ?= pages-local
+DEPS ?= .deps
 
 RELEASE ?= no
 ifeq (yes, $(RELEASE))
@@ -33,40 +33,39 @@ endif
 ifneq ($(shell git ls-files --modified), )
 $(error "There are tracked files with uncommitted changes!")
 endif
-PAGE_DIR = pages
+OUTPUT = pages
 endif
 
-SOURCES := $(shell git ls-files -- ":(glob)$(SOURCE_DIR)/**/*.md" || echo "error")
+SOURCES := $(shell git ls-files -- ":(glob)$(SOURCE)/**/*.md" || echo "error")
 ifeq ($(SOURCES), )
 $(error "No source files found!")
 else
 ifeq ($(SOURCES), error)
-$(error "Error finding source files in $(SOURCE_DIR)")
+$(error "Error finding source files in $(SOURCE)")
 endif
 endif
 
-PAGES := $(patsubst $(SOURCE_DIR)/%.md,$(PAGE_DIR)/%.html,$(SOURCES))
-TARGETS := $(patsubst $(SOURCE_DIR)/%.md,%.html,$(SOURCES))
-DEPS := $(patsubst %.html,$(DEPS_DIR)/%.mk,$(TARGETS))
+PAGE_TARGETS := $(patsubst $(SOURCE)/%.md,%.html,$(SOURCES))
+PAGE_DEPS := $(patsubst %.html,$(DEPS)/%.mk,$(PAGE_TARGETS))
 
-SCRIPTS := $(shell git ls-files -- ":(glob)$(SCRIPT_DIR)/**/*" || echo "error")
+PAGE_SCRIPTS := $(shell git ls-files -- ":(glob)$(SCRIPTS)/**/*" || echo "error")
 ifeq ($(SOURCES), error)
-$(error "Error finding source files in $(SOURCE_DIR)")
+$(error "Error finding scripts in $(SCRIPTS)")
 endif
-TEMPLATE = $(SOURCE_DIR)/template.html
-STYLE = $(SOURCE_DIR)/style.css
-PAGE_DEPS := $(TEMPLATE) $(STYLE) $(SCRIPTS)
+TEMPLATE = $(SOURCE)/template.html
+STYLE = $(SOURCE)/style.css
+PAGE_INPUTS := $(TEMPLATE) $(STYLE) $(PAGE_SCRIPTS)
 
-.PHONY: all $(TARGETS) clean
+.PHONY: all $(PAGE_TARGETS) clean
 
-all: $(TARGETS) $(PAGE_DIR)/favicon.ico
+all: $(PAGE_TARGETS) $(OUTPUT)/favicon.ico
 
-$(TARGETS): %.html: $(PAGE_DIR)/%.html $(DEPS_DIR)/%.mk
+$(PAGE_TARGETS): %.html: $(OUTPUT)/%.html $(DEPS)/%.mk
 
-export SOURCE_DIR
-export STYLE_FILE = $(SOURCE_DIR)/style.css
-$(PAGE_DIR)/%.html: $(SOURCE_DIR)/%.md $(DEPS_DIR)/.%.html.stamp $(PAGE_DEPS)
-	@mkdir -p "$(PAGE_DIR)"
+export SOURCE
+export STYLE
+$(OUTPUT)/%.html: $(SOURCE)/%.md $(DEPS)/.%.html.stamp $(PAGE_INPUTS)
+	@mkdir -p "$(OUTPUT)"
 	@echo -n "Generating \"$@\"... "
 	@[ -f "$@" ] && chmod a+w "$@" || true
 	@perl -0pe 's/\n{3,}/"\n\\" x (length($$&)-1) . "\n\n"/ge' "$<" \
@@ -75,45 +74,45 @@ $(PAGE_DIR)/%.html: $(SOURCE_DIR)/%.md $(DEPS_DIR)/.%.html.stamp $(PAGE_DEPS)
 		--to html \
 		-V "date:$(shell date +"%H:%M on %m/%d/%Y")" \
 		-V "link:https://github.com/coolcuber/coolcuber.com/blob/$(shell git rev-parse HEAD)/$<?plain=1" \
-		--template "$(TEMPLATE)" \
-		--resource-path="$(SOURCE_DIR)" \
-		--lua-filter=scripts/filter.lua \
+		--template="$(TEMPLATE)" \
+		--resource-path="$(SOURCE)" \
+		--lua-filter=$(SCRIPTS)/filter.lua \
 	| sed '0,\|href="/$*.html"|s||class="active" &|' \
 	> "$@"
 	@if ! [ "$(RELEASE)" = "yes" ]; then \
-		sed -E -i "s|(href\|src)=\"/|\1=\"$$(pwd)/$(PAGE_DIR)/|g" "$@"; \
+		sed -E -i "s|(href\|src)=\"/|\1=\"$$(pwd)/$(OUTPUT)/|g" "$@"; \
 	fi
 	@chmod a-w "$@"
 	@echo "done"
 
-$(DEPS_DIR)/%.mk: $(SOURCE_DIR)/%.md
-	@mkdir -p "$(DEPS_DIR)" "$(PAGE_DIR)"
+$(DEPS)/%.mk: $(SOURCE)/%.md
+	@mkdir -p "$(DEPS)" "$(OUTPUT)"
 	@perl -ne 'while (/\[.*?\]\((.*?)\)/g) { print "$$1\n" }' "$<" \
 		| (grep -Ev '^.*:|\.html$$' || echo "") \
-		| sed -E -e "s|^([^/])|$(shell dirname "$<")/\1|g" -e "s|^/|$(SOURCE_DIR)/|g" \
-		| sed -E -e 's|^$(SOURCE_DIR)|$$(PAGE_DIR)|g' \
+		| sed -E -e "s|^([^/])|$(shell dirname "$<")/\1|g" -e "s|^/|$(SOURCE)/|g" \
+		| sed -E -e 's|^$(SOURCE)|$$(OUTPUT)|g' \
 		| tr "\n" " " \
-		| sed 's|^|$(patsubst $(DEPS_DIR)/%.mk,$$(DEPS_DIR)/.%.html.stamp,$@): |' \
+		| sed 's|^|$(patsubst $(DEPS)/%.mk,$$(DEPS)/.%.html.stamp,$@): |' \
 		> "$@"
 	@echo -e "\n\t@touch \"\$$@\"" >> "$@"
 
-$(PAGE_DIR)/%: $(SOURCE_DIR)/%
+$(OUTPUT)/%: $(SOURCE)/%
 	@mkdir -p "$(shell dirname $@)"
 	@echo -n "Copying \"$<\" to \"$@\"... "
 	@cp -f "$<" "$@"
 	@echo "done"
 
 cleandeps:
-	@echo -n "Cleaning \"$(DEPS_DIR)/\"... "
-	@rm -r "$(DEPS_DIR)"
+	@echo -n "Cleaning \"$(DEPS)/\"... "
+	@rm -r "$(DEPS)"
 	@echo "done"
 
 clean: cleandeps
 	@if ! [ "$(RELEASE)" = "yes" ]; then \
-		echo -n "Cleaning \"$(PAGE_DIR)/\"... "; \
-		chmod -R ug+w "$(PAGE_DIR)"; \
-		rm -r "$(PAGE_DIR)"; \
+		echo -n "Cleaning \"$(OUTPUT)/\"... "; \
+		chmod -R ug+w "$(OUTPUT)"; \
+		rm -r "$(OUTPUT)"; \
 		echo "done"; \
 	fi
 
--include $(DEPS)
+-include $(PAGE_DEPS)

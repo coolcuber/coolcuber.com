@@ -4,7 +4,7 @@ local function image_size(path)
 	if path:sub(1, 1) == "/" then
 		path = path:sub(2)
 	end
-	path = env.SOURCE_DIR .. "/" .. path
+	path = env.SOURCE .. "/" .. path
 	local p = io.popen('identify -format "%w %h" "' .. path .. '"[0] 2>/dev/null') -- TODO popen?
 	if not p then return nil end
 	local out = p:read("*a")
@@ -25,7 +25,7 @@ function Image(img)
 end
 
 function Meta(meta)
-	local style = env.STYLE_FILE
+	local style = env.STYLE
 	if not style then
 		style = "sources/style.cs"
 	end
