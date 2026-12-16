@@ -54,7 +54,7 @@ ul.navbar {
 }
 
 li.navitem {
-	float:left;
+	float: left;
 	padding: 0 1rem;
 	a.active {
 		font-weight: bold;
