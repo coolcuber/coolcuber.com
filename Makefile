@@ -58,7 +58,7 @@ PAGE_INPUTS := $(TEMPLATE) $(STYLE) $(PAGE_SCRIPTS)
 
 .PHONY: all $(PAGE_TARGETS) clean
 
-all: $(PAGE_TARGETS) $(OUTPUT)/favicon.ico
+all: $(PAGE_TARGETS) $(OUTPUT)/media/favicon.ico
 
 $(PAGE_TARGETS): %.html: $(OUTPUT)/%.html $(DEPS)/%.mk
 
